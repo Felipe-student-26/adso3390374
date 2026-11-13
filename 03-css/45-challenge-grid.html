@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>45 - Reto Grid</title>
+    <link rel="stylesheet" href="../src/css/master.css">
+    <style>
+        :root {
+            --omni: #39ff14;
+            --omni-dark: #0d3b0a;
+            --gap: 0.6rem;
+        }
+
+        body main {
+            min-width: 0;
+            width: min(900px, 100%);
+        }
+
+        main section div.grid1 img {
+            border: none;
+            margin: 0;
+        }
+
+        /* Base compartida de ambas galerías */
+        div.grid1 {
+            display: grid;
+            gap: var(--gap);
+            max-width: 100%;
+            width: max-content;
+            padding: 0.8rem;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #0b1d0a, #143d11);
+            box-shadow: 0 0 0 2px var(--omni), 0 10px 28px rgba(57, 255, 20, 0.25);
+        }
+
+        div.grid1 img {
+            border-radius: 8px;
+            outline: 2px solid rgba(255, 255, 255, 0.85);
+            height: var(--tile-size);
+            width: var(--tile-size);
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.25s ease, outline-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        div.grid1 img:hover {
+            transform: scale(1.06);
+            outline-color: var(--omni);
+            box-shadow: 0 0 16px var(--omni);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- Galería 1 ---------- */
+        div.grid1 {
+            --tile-size: clamp(56px, 10vw, 128px);
+            grid-template-areas:
+                "one  two three"
+                "four two five"
+                "six six seven";
+            margin: 1.5rem auto 2rem;
+        }
+
+        div.grid1 img.img01 { grid-area: one; }
+        div.grid1 img.img02 {
+            height: calc(var(--tile-size) * 2 + var(--gap));
+            grid-area: two;
+        }
+        div.grid1 img.img03 { grid-area: three; }
+        div.grid1 img.img04 { grid-area: four; }
+        div.grid1 img.img05 { grid-area: five; }
+        div.grid1 img.img06 {
+            grid-area: six;
+            width: calc(var(--tile-size) * 2 + var(--gap));
+            object-position: center 20%;
+        }
+        div.grid1 img.img07 { grid-area: seven; }
+
+
+        @media (prefers-reduced-motion: reduce) {
+            div.grid1 img { transition: none; }
+            div.grid1 img:hover { transform: none; }
+        }
+    </style>
+</head>
+<body class="css">
+    <a class="btn-home" href="index.html" aria-label="Regresar al índice" title="Regresar al índice">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+        </svg>
+    </a>
+    <main>
+        <header class="mainmenu">
+            <h1>45 - Reto Grid</h1>
+            <h2>Crea galerías irregulares con áreas de CSS Grid.</h2>
+        </header>
+        <section>
+            <section>
+                <h3>Galería de aliens de Ben 10</h3>
+                <div class="grid1">
+                    <img class="img01" src="imgs/piedra.jpg" alt="Alienígena de piedra" title="Piedra">
+                    <img class="img02" src="imgs/advic.jpg" alt="Alienígena Advic" title="Advic">
+                    <img class="img03" src="imgs/echo.jpg" alt="Echo Echo" title="Echo Echo">
+                    <img class="img04" src="imgs/ampfibio.jpg" alt="Ampfibio" title="Ampfibio">
+                    <img class="img05" src="imgs/frio.jpg" alt="Frío" title="Frío">
+                    <img class="img06" src="imgs/muygrande.jpg" alt="Muy grande" title="Muy grande">
+                    <img class="img07" src="imgs/fuego_pantanoso.jpg" alt="Fuego Pantanoso" title="Fuego Pantanoso">
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

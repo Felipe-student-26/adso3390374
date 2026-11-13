@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>42-Parallax</title>
+    <link rel="stylesheet" href="../src/css/master.css">
+    <style>
+        body main {
+            min-width: 0;
+            width: min(1080px, 100%);
+        }
+
+        figure.parallax {
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            margin: 1rem auto;
+            width: min(1024px, 100%);
+        }
+
+        figure.parallax div {
+            height: 100%;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 200%;
+        }
+
+        figure.parallax div.layer8 {
+            background: url(parallax/layer_08.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 1;
+        }
+
+        figure.parallax div.layer7 {
+            background: url(parallax/layer_07.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 2;
+            animation: animParallax 70s linear infinite;
+        }
+
+        figure.parallax div.layer6 {
+            background: url(parallax/layer_06.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 3;
+            animation: animParallax 60s linear infinite;
+        }
+
+        figure.parallax div.layer5 {
+            background: url(parallax/layer_05.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 4;
+            animation: animParallax 50s linear infinite;
+        }
+
+        figure.parallax div.layer4 {
+            background: url(parallax/layer_04.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 5;
+            animation: animParallax 40s linear infinite;
+        }
+
+        figure.parallax div.layer3 {
+            background: url(parallax/layer_03.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 6;
+            animation: animParallax 30s linear infinite;
+        }
+
+        figure.parallax div.layer2 {
+            background: url(parallax/layer_02.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 7;
+            animation: animParallax 20s linear infinite;
+        }
+
+        figure.parallax div.layer1 {
+            background: url(parallax/layer_01.png) repeat-x;
+            background-size: 50% 100%;
+            z-index: 8;
+            animation: animParallax 10s linear infinite;
+        }
+
+        figure.parallax div.runner {
+            background: url(parallax/running.gif) no-repeat center;
+            background-size: contain;
+            height: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: auto;
+            bottom: 20.833%;
+            width: 100px;
+            z-index: 9;
+        }
+
+        @keyframes animParallax {
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="css">
+    <a class="btn-home" href="index.html" aria-label="Regresar al índice" title="Regresar al índice">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path></svg>
+    </a>
+    <main>
+        <header class="mainmenu">
+            <h1>42-Parallax</h1>
+            <h2>MVisual technique where background content moves at a different speed than foreground content during scrolling, creating depth.</h2>
+        </header>
+        <section>
+            <section>
+                <h3>Ejemplo: corredor</h3>
+                <figure class="parallax" role="img" aria-label="Un corredor frente a un paisaje de ocho capas que se desplazan a distintas velocidades">
+                    <div class="layer8"></div>
+                    <div class="layer7"></div>
+                    <div class="layer6"></div>
+                    <div class="layer5"></div>
+                    <div class="layer4"></div>
+                    <div class="layer3"></div>
+                    <div class="layer2"></div>
+                    <div class="layer1"></div>
+                    <div class="runner"></div>
+                </figure>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

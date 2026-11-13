@@ -10,6 +10,9 @@
         :root {
             --size: 256px;
         }
+        body {
+            overflow: hidden;
+        }
 
         section {
             div.bg {
@@ -21,6 +24,19 @@
                 position: relative;
                 height: 600px;
                 width: 320px;
+
+                div.instructions {
+                    background: #000a;
+                    border-radius: 12px;
+                    color: #fff;
+                    corner-shape: squircle;
+                    text-align: center;
+                    padding: 0.4rem;
+                    position: absolute;
+                    top: 0.6rem;
+                    left: 0.6rem;
+                    width: 300px;
+                }
 
                 div#trainer {
 
@@ -36,9 +52,9 @@
 
 
                     &.front { background-position-y: 0 ;}
-                    &.left { background-position-y: calc(var(--size) *-1 ) ;}
-                    &.right { background-position-y: calc(var(--size) *-2 ) ;}
-                    &.back { background-position-y: calc(var(--size) *-3 ) ;}
+                    &.left { background-position-y: -256px;}
+                    &.right { background-position-y: -512px;}
+                    &.back { background-position-y: -768px;}
                 }
             }
         }
@@ -66,11 +82,39 @@
         <section>
             <section>
             <div class="bg">
+                <div class="instructions">
+                    Please press arrow keys: <br>
+                    &larr; &uarr; &rarr; &darr;
+                </div>
                 <div id="trainer" class="front"></div>
             </div>
             </section>
         </section>
     </main>
+    <script>
+        const trainer = document.getElementById('trainer');
+
+        document.addEventListener('keyup', function(e) {
+            switch (e.key) {
+                case 'ArrowLeft':
+                    trainer.className = '';
+                    trainer.classList.add('left');
+                    break;
+                case 'ArrowUp':
+                    trainer.className = '';
+                    trainer.classList.add('back');
+                    break;
+                case 'ArrowRight':
+                    trainer.className = '';
+                    trainer.classList.add('right');
+                    break;
+                case 'ArrowDown':
+                    trainer.className = '';
+                    trainer.classList.add('front');
+                    break;
+            }
+        });
+    </script>
 </body>
 
 </html>
