@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\Adoption;
+use App\Models\Pet;
+
+class adoptionSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $adoption = new Adoption();
+        $adoption->pet_id = 3;
+        $adoption->user_id = 2;
+        if ($adoption->save()) {
+            $pet = Pet::find(3);
+            $pet->is_active = 0;
+            $pet->is_adopted = 1;
+            $pet->save();
+        }
+    
+    }
+}
